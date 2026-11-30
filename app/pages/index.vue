@@ -389,9 +389,9 @@ useHead({
   <div class="home-events__header">
 
     <div>
-      <span class="home-events__eyebrow">EVENTS</span>
+      <!-- <span class="home-events__eyebrow">EVENTS</span> -->
       <h2>
-        UPCOMING<span>.</span>
+        Last events<span>.</span>
       </h2>
     </div>
 
