@@ -56,6 +56,7 @@ collections:
       - label: Slug
         name: slug
         widget: string
+        required: false
         hint: URL identifier, e.g. summer-party
 
       - label: Title
@@ -68,6 +69,10 @@ collections:
 
       - label: Cover
         name: cover
+        widget: image
+
+      - label: Afishe
+        name: afishe
         widget: image
 
       - label: Date

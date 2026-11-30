@@ -3,22 +3,37 @@
   "title": "TUUSE vol. 4",
   "description": "Soho",
   "cover": "/images/uploads/img_6602.jpeg",
+  "afishe": "/images/uploads/img_4160.png",
   "date": "2026-11-21",
   "time": "23:00",
   "location": "SOHO CLUB",
-  "lineup": [
-    {
-      "name": "Primon"
-    },
-    {
-      "name": "Rodya Hetsov"
-    },
-    {
-      "name": "Paul Mate"
-    },
-    {
-      "name": "Dimov"
-    }
+  "lineup": [],
+  "gallery": [
+    "/images/uploads/img_1111.jpg",
+    "/images/uploads/img_1225.jpg",
+    "/images/uploads/img_1227.jpg",
+    "/images/uploads/img_1210.jpg",
+    "/images/uploads/img_1208.jpg",
+    "/images/uploads/img_1229.jpg",
+    "/images/uploads/img_1177.jpg",
+    "/images/uploads/img_1224.jpg",
+    "/images/uploads/img_1221.jpg",
+    "/images/uploads/img_1216.jpg",
+    "/images/uploads/img_1215.jpg",
+    "/images/uploads/img_1204.jpg",
+    "/images/uploads/img_1203.jpg",
+    "/images/uploads/img_1201.jpg",
+    "/images/uploads/img_1200.jpg",
+    "/images/uploads/img_1193.jpg",
+    "/images/uploads/img_1190.jpg",
+    "/images/uploads/img_1189.jpg",
+    "/images/uploads/img_1187.jpg",
+    "/images/uploads/img_1186.jpg",
+    "/images/uploads/img_1161.jpg",
+    "/images/uploads/img_1138.jpg",
+    "/images/uploads/img_1118.jpg",
+    "/images/uploads/img_1116.jpg",
+    "/images/uploads/img_1109.jpg"
   ],
   "status": "published",
   "ticketType": "General Admission",

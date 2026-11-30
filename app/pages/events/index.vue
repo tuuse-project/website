@@ -49,9 +49,15 @@ const formatDate = (date: string) => {
           <!-- Image -->
           <div class="relative aspect-[16/10] overflow-hidden bg-zinc-900 mb-6">
             <img
-              :src="event.cover"
+              :src="event.meta.afishe"
               :alt="event.title"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              class="z-index-[2] w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 blur-md"
+              loading="lazy"
+            >
+            <img
+              :src="event.meta.afishe"
+              :alt="event.title"
+              class="z-index-[3] absolute top-0 left-[50%] transform-[translateX(-50%)] h-full object-cover transition-transform duration-700 group-hover:scale-90"
               loading="lazy"
             >
 
@@ -63,7 +69,7 @@ const formatDate = (date: string) => {
               </span>
             </div>
 
-            <div class="absolute bottom-4 right-4 w-11 h-11 rounded-full border border-white/50 flex items-center justify-center bg-black/20 backdrop-blur-sm transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:border-white">
+            <div v-if="event.slug" class="absolute bottom-4 right-4 w-11 h-11 rounded-full border border-white/50 flex items-center justify-center bg-black/20 backdrop-blur-sm transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:border-white">
               <span class="text-xl">
                 <ArrowUpRight></ArrowUpRight>
               </span>

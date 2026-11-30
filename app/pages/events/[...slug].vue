@@ -1,7 +1,7 @@
 
 <script setup lang="ts">
 const route = useRoute()
-
+import "@/assets/css/events/event-page.css"
 const { data: event } = await useAsyncData(
   `event-${route.params.slug}`,
   () => queryCollection('events')
@@ -31,25 +31,15 @@ useSeoMeta({
 
 <template>
   <div v-if="event" class="event-page">
-
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb">
-      <NuxtLink to="/">Home</NuxtLink>
-      <span>/</span>
-      <NuxtLink to="/events">Events</NuxtLink>
-      <span>/</span>
-      <span class="breadcrumb-current">{{ event.title }}</span>
-    </nav>
-
     <!-- Hero -->
-    <section class="event-hero" :data-img="event.cover">
+    <section class="event-hero" :style="{ backgroundImage: `url(${event.cover})` }">
       <div class="hero-image">
       
 
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-          <span class="hero-label">TUUSE PRESENTS</span>
+        
 
           <h1>{{ event.title }}</h1>
 
@@ -86,7 +76,7 @@ useSeoMeta({
       class="event-section"
     >
       <div class="section-heading">
-        <span class="section-index">01 / LINEUP</span>
+        <span class="section-index">LINEUP</span>
         <h2>Artists</h2>
       </div>
 
@@ -102,10 +92,10 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Description -->
+    <!-- 
     <section class="event-section description-section">
       <div class="section-heading">
-        <span class="section-index">02 / ABOUT</span>
+        <span class="section-index">ABOUT</span>
         <h2>About the event</h2>
       </div>
 
@@ -117,21 +107,20 @@ useSeoMeta({
       <p class="about-text">
         {{ event.description }}
       </p>
-    </section>
+    </section> -->
 
     <!-- Gallery -->
     <section
-      v-if="gallery.length"
+      v-if="event.meta?.gallery?.length"
       class="event-section gallery-section"
     >
       <div class="section-heading">
-        <span class="section-index">03 / MOMENTS</span>
         <h2>Gallery</h2>
       </div>
 
       <div class="gallery-grid">
         <button
-          v-for="(image, index) in gallery"
+          v-for="(image, index) in event.meta.gallery"
           :key="image"
           class="gallery-item"
           :class="`gallery-item-${index % 3}`"
@@ -149,14 +138,6 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Footer -->
-    <section class="event-footer">
-      <span>THE UNITY OF UNIVERSE SPACE EVENTS</span>
-      <h2>See you on the dancefloor.</h2>
-      <NuxtLink to="/events">
-        Explore more events ↗
-      </NuxtLink>
-    </section>
 
     <!-- Lightbox -->
     <Teleport to="body">
@@ -186,8 +167,8 @@ useSeoMeta({
 <style>
 
 .page-content {
- padding-left: 0 !important;
-  padding-right: 0 !important;
+ padding: 0 !important;
+
 }
 .page__container {
   padding-left: 0 !important;
@@ -202,8 +183,7 @@ useSeoMeta({
 
   color: var(--text);
   min-height: 100vh;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding: 0 !important;
 }
 
 /* Breadcrumb */
@@ -246,7 +226,7 @@ useSeoMeta({
   min-height: 420px;
   overflow: hidden;
   border-radius: 4px;
-  background: var(--surface);
+
 }
 
 .hero-image img {
@@ -283,7 +263,7 @@ useSeoMeta({
 }
 
 .hero-content h1 {
-  font-size: clamp(42px, 8vw, 100px);
+  font-size: clamp(42px, 6vw, 100px);
   line-height: .95;
   letter-spacing: -4px;
   text-transform: uppercase;
@@ -388,6 +368,7 @@ useSeoMeta({
   grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: 280px;
   gap: 12px;
+  padding-bottom: 2rem;
 }
 
 .gallery-item {
