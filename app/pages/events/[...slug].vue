@@ -1,12 +1,13 @@
-
 <script setup lang="ts">
+import { Download } from 'lucide-vue-next'
+import '@/assets/css/events/event-page.css'
+
 const route = useRoute()
-import { Download } from "lucide-vue-next"
-import "@/assets/css/events/event-page.css"
+
 const { data: event } = await useAsyncData(
   `event-${route.params.slug}`,
   () => queryCollection('events')
-    .where('slug', '=', route.params.slug as string)
+    .where('slug', '=', String(route.params.slug))
     .where('status', '=', 'published')
     .first()
 )
@@ -15,30 +16,39 @@ if (!event.value) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Event not found',
+    fatal: true,
   })
 }
 
 const activeImage = ref<string | null>(null)
+
+const gallery = computed(() => event.value?.meta?.gallery ?? [])
+
 const formatDate = (date: string) => {
+  if (!date) return 'TBA'
+
+  const [year, month, day] = date.split('-').map(Number)
+
   return new Intl.DateTimeFormat('en-GB', {
     day: '2-digit',
     month: 'short',
-    year: 'numeric'
-  }).format(new Date(date)).toUpperCase()
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(
+    new Date(Date.UTC(year, month - 1, day))
+  ).toUpperCase()
 }
+
 useSeoMeta({
   title: () => event.value?.title,
   description: () => event.value?.description,
   ogImage: () => event.value?.cover,
   ogType: 'article',
 })
-
-console.log('Slug:', route.params.slug)
-console.log('Event:', event.value)
 </script>
 
 <template>
-  <div v-if="event" class="event-page">
+  <div class="event-page">
     <!-- Hero -->
     <section class="event-hero" :style="{ backgroundImage: `url(${event.cover})` }">
       <div class="hero-image">
