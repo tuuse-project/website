@@ -27,7 +27,7 @@ const formatDate = (date: string) => {
         </h1>
 
         <p class="text-sm text-zinc-500 leading-relaxed text-end w-full">
-          Discover upcoming experiences, unforgettable nights
+          Discover experiences, unforgettable nights
           and moments worth remembering.
         </p>
       </div>
@@ -36,7 +36,7 @@ const formatDate = (date: string) => {
     </section>
  <div class="h-px bg-zinc-800 mt-10"></div>
     <!-- Events -->
-    <section class="max-w-7xl mx-auto mt-10">
+    <section class="max-w-7xl mx-auto mt-10 mb-10 px-10">
 
       <div v-if="events?.length" class="grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-14">
 

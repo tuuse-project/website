@@ -1,6 +1,7 @@
 
 <script setup lang="ts">
 const route = useRoute()
+import { Download } from "lucide-vue-next"
 import "@/assets/css/events/event-page.css"
 const { data: event } = await useAsyncData(
   `event-${route.params.slug}`,
@@ -18,15 +19,22 @@ if (!event.value) {
 }
 
 const activeImage = ref<string | null>(null)
-
-const gallery = computed(() => event.value?.gallery ?? [])
-
+const formatDate = (date: string) => {
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric'
+  }).format(new Date(date)).toUpperCase()
+}
 useSeoMeta({
   title: () => event.value?.title,
   description: () => event.value?.description,
   ogImage: () => event.value?.cover,
   ogType: 'article',
 })
+
+console.log('Slug:', route.params.slug)
+console.log('Event:', event.value)
 </script>
 
 <template>
@@ -55,7 +63,7 @@ useSeoMeta({
 
       <div class="info-item">
         <span class="info-label">DATE</span>
-        <span class="info-value">{{ event.date }}</span>
+        <span class="info-value">{{ formatDate(event.date) }}</span>
       </div>
 
       <div class="info-item">
@@ -116,6 +124,7 @@ useSeoMeta({
     >
       <div class="section-heading">
         <h2>Gallery</h2>
+        <p>Click to view and download</p>
       </div>
 
       <div class="gallery-grid">
@@ -156,7 +165,11 @@ useSeoMeta({
             ×
           </button>
 
+        
+
           <img :src="activeImage" alt="Event gallery">
+          <a :href="activeImage" download class="download-link">
+            <Download size="20" color="black"/></a>
         </div>
       </Transition>
     </Teleport>
@@ -314,6 +327,9 @@ useSeoMeta({
 
 .section-heading {
   margin-bottom: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .section-heading h2 {
@@ -321,6 +337,7 @@ useSeoMeta({
   text-transform: uppercase;
   letter-spacing: -2px;
   margin: 12px 0 0;
+
 }
 
 /* Lineup */
@@ -463,6 +480,19 @@ useSeoMeta({
   color: white;
   font-size: 40px;
   cursor: pointer;
+}
+
+.download-link {
+  position: absolute;
+  bottom: 25px;
+  right: 35px;
+  z-index: 30 !important;
+  background: white;
+  color: black;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
 }
 
 .lightbox-enter-active,

@@ -1,4 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
+import { readdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
 export default defineNuxtConfig({
   site: {
@@ -55,9 +57,61 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
-  nitro: {
-    preset: 'static',
+nitro: {
+  preset: 'static',
+
+  prerender: {
+    routes: [
+      '/',
+      '/events',
+      '/join',
+      '/privacy-policy',
+    ],
+    crawlLinks: true,
+    failOnError: true,
   },
+},
+
+hooks: {
+  async 'prerender:routes'(ctx) {
+    const eventsDir = join(process.cwd(), 'content', 'events')
+
+    let files
+
+    try {
+      files = await readdir(eventsDir, { withFileTypes: true })
+    } catch (error) {
+      console.error('[Prerender] Cannot read events directory:', error)
+      return
+    }
+
+    for (const file of files) {
+      if (!file.isFile() || !file.name.endsWith('.json')) {
+        continue
+      }
+
+      try {
+        const filePath = join(eventsDir, file.name)
+        const content = await readFile(filePath, 'utf-8')
+        const event = JSON.parse(content)
+
+        if (
+          event.status === 'published' &&
+          typeof event.slug === 'string' &&
+          event.slug.length > 0
+        ) {
+          const route = `/events/${event.slug}`
+
+          ctx.routes.add(route)
+
+          console.log(`[Prerender] Added: ${route}`)
+        }
+      } catch (error) {
+        console.error(`[Prerender] Error in ${file.name}:`, error)
+      }
+    }
+  },
+},
    runtimeConfig: {
     public: {
       apiBase:
