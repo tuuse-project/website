@@ -2,24 +2,33 @@
 import { Download } from 'lucide-vue-next'
 import '@/assets/css/events/event-page.css'
 
+
 const route = useRoute()
 
-const { data: event } = await useAsyncData(
-  `event-${route.params.slug}`,
+const slug = computed(() => String(route.params.slug))
+
+const { data: event, error } = await useAsyncData(
+  () => `event-${slug.value}`,
   () => queryCollection('events')
-    .where('slug', '=', String(route.params.slug))
+    .where('slug', '=', slug.value)
     .where('status', '=', 'published')
     .first()
 )
+
+if (error.value) {
+  throw createError({
+    statusCode: 500,
+    statusMessage: 'Failed to load event',
+    cause: error.value,
+  })
+}
 
 if (!event.value) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Event not found',
-    fatal: true,
   })
 }
-
 const activeImage = ref<string | null>(null)
 
 const gallery = computed(() => event.value?.meta?.gallery ?? [])
