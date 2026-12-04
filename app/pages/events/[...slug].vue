@@ -16,6 +16,33 @@ const { data: event, error } = await useAsyncData(
     .where('status', '=', 'published')
     .first()
 )
+
+const downloadImage = async (url: string, index: number) => {
+  try {
+    const response = await fetch(url)
+
+    if (!response.ok) {
+      throw new Error(`Download failed: ${response.status}`)
+    }
+
+    const blob = await response.blob()
+    const blobUrl = URL.createObjectURL(blob)
+
+    const extension = url.split('?')[0].split('.').pop() || 'jpg'
+
+    const link = document.createElement('a')
+    link.href = blobUrl
+    link.download = `${slug}-photo-${String(index + 1).padStart(2, '0')}.${extension}`
+
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+
+    URL.revokeObjectURL(blobUrl)
+  } catch (error) {
+    console.error('[Gallery] Download failed:', error)
+  }
+}
 // if (error.value) {
 //   console.error('[Event] Failed to load:', error.value)
 
@@ -203,8 +230,9 @@ console.log('[EVENT DEBUG]', {
 
 
           <img :src="activeImage.replace('original', 'optimized').replace('.jpg', '.webp')" alt="Event gallery">
-          <a :href="activeImage" download class="download-link">
-            <Download size="20" color="black"/></a>
+          <a  @click.prevent="downloadImage(activeImage, activeImage.split('/').pop()?.split('.')[0])" class="download-link">
+            <Download size="20" color="black"/>
+          </a>
         </div>
       </Transition>
     </Teleport>
