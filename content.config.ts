@@ -22,7 +22,7 @@ pages: defineCollection({
       schema: z.object({
         title: z.string(),
         slug: z.string(),
-
+gallery: z.array(z.string()).default([]),
         description: z.string(),
         date: z.string(),
         time: z.string(),

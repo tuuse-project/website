@@ -5,33 +5,38 @@ import '@/assets/css/events/event-page.css'
 
 const route = useRoute()
 
-const slug = computed(() => String(route.params.slug).replace(/\/$/, ''))
+const rawSlug = route.params.slug
+const slug = (Array.isArray(rawSlug) ? rawSlug.filter(Boolean).join('/') : rawSlug)
+  .replace(/[,/]+$/, '')
 
 const { data: event, error } = await useAsyncData(
-  () => `event-${slug.value}`,
+  `event-${slug}`,
   () => queryCollection('events')
-    .where('slug', '=', slug.value)
+    .where('slug', '=', slug)
     .where('status', '=', 'published')
     .first()
 )
+// if (error.value) {
+//   console.error('[Event] Failed to load:', error.value)
 
-if (error.value) {
-  throw createError({
-    statusCode: 500,
-    statusMessage: 'Failed to load event',
-    cause: error.value,
-  })
-}
+//   throw createError({
+//     statusCode: 500,
+//     statusMessage: 'Failed to load event',
+//     fatal: true,
+//   })
+// }
 
-if (!event.value) {
-  throw createError({
-    statusCode: 404,
-    statusMessage: 'Event not found',
-  })
-}
+// if (!event.value) {
+//   throw createError({
+//     statusCode: 404,
+//     statusMessage: `Event not found: ${slug}`,
+//     fatal: true,
+//   })
+// }
+
 const activeImage = ref<string | null>(null)
 
-const gallery = computed(() => event.value?.meta?.gallery ?? [])
+
 
 const formatDate = (date: string) => {
   if (!date) return 'TBA'
@@ -53,6 +58,17 @@ useSeoMeta({
   description: () => event.value?.description,
   ogImage: () => event.value?.cover,
   ogType: 'article',
+})
+
+if (error.value) {
+  console.error('[EVENT QUERY ERROR]', error.value)
+}
+
+console.log('[EVENT DEBUG]', {
+  slug,
+
+  event: event.value,
+  error: error.value,
 })
 </script>
 
@@ -138,7 +154,7 @@ useSeoMeta({
 
     <!-- Gallery -->
     <section
-      v-if="event.meta?.gallery?.length"
+      v-if="event?.gallery?.length"
       class="event-section gallery-section"
     >
       <div class="section-heading">
@@ -148,7 +164,7 @@ useSeoMeta({
 
       <div class="gallery-grid">
         <button
-          v-for="(image, index) in event.meta.gallery"
+          v-for="(image, index) in event.gallery"
           :key="image"
           class="gallery-item"
           :class="`gallery-item-${index % 3}`"
