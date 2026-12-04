@@ -5,7 +5,7 @@ import '@/assets/css/events/event-page.css'
 
 const route = useRoute()
 
-const slug = computed(() => String(route.params.slug))
+const slug = computed(() => String(route.params.slug).replace(/\/$/, ''))
 
 const { data: event, error } = await useAsyncData(
   () => `event-${slug.value}`,
@@ -154,8 +154,9 @@ useSeoMeta({
           :class="`gallery-item-${index % 3}`"
           @click="activeImage = image"
         >
+       
           <img
-            :src="image"
+            :src="image.replace('original', 'thumbnails').replace('.jpg', '.webp')"
             :alt="`${event.title} — photo ${index + 1}`"
             loading="lazy"
           >
@@ -184,9 +185,8 @@ useSeoMeta({
             ×
           </button>
 
-        
 
-          <img :src="activeImage" alt="Event gallery">
+          <img :src="activeImage.replace('original', 'optimized').replace('.jpg', '.webp')" alt="Event gallery">
           <a :href="activeImage" download class="download-link">
             <Download size="20" color="black"/></a>
         </div>

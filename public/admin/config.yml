@@ -91,6 +91,13 @@ collections:
         name: location
         widget: string
 
+      - label: Gallery
+        name: gallery
+        widget: gallery
+        required: false
+        media_folder: "/public/images/events"
+        public_folder: "/images/events"
+
       - label: Lineup
         name: lineup
         widget: list
@@ -100,16 +107,6 @@ collections:
           - label: Artist name
             name: name
             widget: string
-
-      - label: Gallery
-        name: gallery
-        widget: list
-        required: false
-        summary: "{{fields.image}}"
-        field:
-          label: Image
-          name: image
-          widget: image
 
       - label: Status
         name: status

@@ -756,7 +756,7 @@ useHead({
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 55px;
+  gap: .5rem;
 
   position: relative;
   padding: 17px 21px;
@@ -1364,7 +1364,7 @@ useHead({
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 55px;
+  gap: .5rem;
 
   padding: 17px 21px;
 
