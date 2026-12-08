@@ -29,8 +29,31 @@
         {{ prefix }}
       </div>
       <input
+        v-if="type=='text'"
         :id="inputId"
         type="text"
+        :placeholder="placeholder"
+        :value="modelValue"
+        @input="$emit('update:modelValue', $event.target.value)"
+        @focus="focused = true"
+        @blur="focused = false"
+      />
+
+      <select
+        v-else-if="type=='select'"
+        :id="inputId"
+        :value="modelValue"
+        @input="$emit('update:modelValue', $event.target.value)"
+        @focus="focused = true"
+        @blur="focused = false"
+      >
+        <slot></slot>
+      </select>
+
+       <input
+        v-else
+        :id="inputId"
+        :type="type"
         :placeholder="placeholder"
         :value="modelValue"
         @input="$emit('update:modelValue', $event.target.value)"
@@ -47,6 +70,10 @@
 import { ref, useId } from 'vue'
 
 defineProps({
+  type: {
+    type: String,
+    default: 'text'
+  },
   label: {
     type: String,
     default: ''
@@ -150,6 +177,16 @@ const inputId = useId()
 
 .ts-input:focus-within input::placeholder {
   color: rgba(255, 255, 255, 0.2);
+}
+
+.ts-input select:focus-within {
+ outline: none
+}
+
+.ts-input select {
+  width: 100%;
+  margin-inline-start: 0.5rem;
+  margin-inline-end: 0.5rem;
 }
 
 /* Corners */

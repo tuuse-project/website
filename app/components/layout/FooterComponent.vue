@@ -60,7 +60,7 @@ const privacyPolicyText = computed(() => {
 <style scoped>
 .footer {
   border-top: 1px solid var(--border);
-
+  background-color: #080808;
   /* padding: 3rem 0; */
 
 }
