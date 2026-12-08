@@ -20,7 +20,7 @@ const formatDate = (date: string) => {
 
 <template>
     <!-- Header -->
-    <section class="max-w-7xl mx-auto pb-2"> 
+    <section class="max-w-7xl mx-auto pb-2 px-4"> 
      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
         <h1 class="text-6xl md:text-8xl font-bold tracking-tighter uppercase">
           Events<span class="text-zinc-600">.</span>
@@ -88,9 +88,7 @@ const formatDate = (date: string) => {
               </p>
             </div>
 
-            <span class="text-xs text-zinc-600 mt-2 shrink-0">
-              ↗
-            </span>
+         
           </div>
 
           <div class="h-px bg-zinc-800 mt-6 group-hover:bg-zinc-500 transition-colors"></div>
