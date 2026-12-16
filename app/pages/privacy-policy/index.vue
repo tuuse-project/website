@@ -29,7 +29,7 @@ useHead({
 
 <template>
  
-    <section class="max-w-7xl pb-2"> 
+    <section class="max-w-7xl pb-2 px-4"> 
      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <h1 class="text-6xl md:text-8xl font-bold tracking-tighter uppercase">
           PRIVACY POLICY<span class="text-zinc-600">.</span>

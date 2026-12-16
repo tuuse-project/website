@@ -298,7 +298,7 @@ const stages = [
 @media (max-width: 600px) {
     .stage-item {
         padding: 24px;
-        border-radius: 20px;
+
     }
 }
 </style>

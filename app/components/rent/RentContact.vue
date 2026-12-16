@@ -29,10 +29,11 @@ async function submitForm() {
 
   try {
     // ВАЖНО: поменяй путь, если на бэкенде эндпоинт называется иначе
-    const response = await fetch(`${API_URL}/v1/contact`, {
+    const response = await fetch(`${API_URL}/v1/rent-request`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
+        stage: form.stage.trim(),
         name: form.name.trim(),
         phone: form.phone.trim()
       })

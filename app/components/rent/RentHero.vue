@@ -29,7 +29,7 @@ defineProps<{
                 <div class="hero__description">
                     <p>Leave all the planning and logistics to us, and focus on what matters most - creating an unforgettable experience.</p>
 
-                    <NuxtLink class="hero__button">
+                    <NuxtLink class="hero__button" to="/rent#contact">
                         <div class="hero-button--tl"></div>
             <div class="hero-button--tr"></div>
             <div class="hero-button--bl"></div>

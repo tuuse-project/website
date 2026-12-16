@@ -23,6 +23,7 @@ defineProps<{
         <div class="hero__content">
            
             <h1 class="hero__title">
+
                 {{ data.title }}
             </h1>
 
